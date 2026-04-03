@@ -1,6 +1,15 @@
-# Learn Claude Code -- 真の Agent のための Harness Engineering
-
 [English](./README.md) | [中文](./README-zh.md) | [日本語](./README-ja.md)
+
+# learn-claude-code-minimax
+
+`learn-claude-code` をベースにした、MiniMax 直結の Anthropic-compatible API 対応 fork です。
+
+- `MINIMAX_API_KEY` をそのまま使える
+- proxy 不要
+- upstream からの差分は最小限
+- ベースは `shareAI-lab/learn-claude-code`
+
+# Learn Claude Code -- 真の Agent のための Harness Engineering
 
 ## モデルこそが Agent である
 
@@ -236,11 +245,17 @@ def agent_loop(messages):
 git clone https://github.com/shareAI-lab/learn-claude-code
 cd learn-claude-code
 pip install -r requirements.txt
-cp .env.example .env   # .env を編集して ANTHROPIC_API_KEY を入力
+cp .env.example .env   # .env を編集して MINIMAX_API_KEY または ANTHROPIC_API_KEY を入力
 
 python agents/s01_agent_loop.py       # ここから開始
 python agents/s12_worktree_task_isolation.py  # 全セッションの到達点
 python agents/s_full.py               # 総括: 全メカニズム統合
+```
+
+MiniMax は Anthropic-compatible API をそのまま使えます。このリポジトリは `MINIMAX_API_KEY` を直接読めるようになっており、上書きしない限り `ANTHROPIC_BASE_URL=https://api.minimax.io/anthropic` と `MODEL_ID=MiniMax-M2.7` を使います。
+
+```sh
+MINIMAX_API_KEY=your-key python agents/s01_agent_loop.py
 ```
 
 ### Web プラットフォーム
@@ -370,3 +385,5 @@ MIT
 **モデルが Agent だ。コードは Harness だ。優れた Harness を作れ。Agent が残りをやる。**
 
 **Bash is all you need. Real agents are all the universe needs.**
+
+`learn-claude-code` を読んで、学んで、一緒に育ててくれてありがとうございます。

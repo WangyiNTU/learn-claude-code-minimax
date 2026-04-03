@@ -33,11 +33,16 @@ import os
 
 load_dotenv()
 
+if os.getenv("MINIMAX_API_KEY") and not os.getenv("ANTHROPIC_API_KEY"):
+    os.environ["ANTHROPIC_API_KEY"] = os.getenv("MINIMAX_API_KEY")
+if os.getenv("MINIMAX_API_KEY") and not os.getenv("ANTHROPIC_BASE_URL"):
+    os.environ["ANTHROPIC_BASE_URL"] = "https://api.minimax.io/anthropic"
+
 client = Anthropic(
     api_key=os.getenv("ANTHROPIC_API_KEY"),
     base_url=os.getenv("ANTHROPIC_BASE_URL")
 )
-MODEL = os.getenv("MODEL_NAME", "claude-sonnet-4-20250514")
+MODEL = os.getenv("MODEL_NAME", "MiniMax-M2.7" if os.getenv("MINIMAX_API_KEY") else "claude-sonnet-4-20250514")
 
 SYSTEM = """You are a coding agent. Use bash for everything:
 - Read: cat, grep, find, ls
@@ -93,11 +98,16 @@ import os
 
 load_dotenv()
 
+if os.getenv("MINIMAX_API_KEY") and not os.getenv("ANTHROPIC_API_KEY"):
+    os.environ["ANTHROPIC_API_KEY"] = os.getenv("MINIMAX_API_KEY")
+if os.getenv("MINIMAX_API_KEY") and not os.getenv("ANTHROPIC_BASE_URL"):
+    os.environ["ANTHROPIC_BASE_URL"] = "https://api.minimax.io/anthropic"
+
 client = Anthropic(
     api_key=os.getenv("ANTHROPIC_API_KEY"),
     base_url=os.getenv("ANTHROPIC_BASE_URL")
 )
-MODEL = os.getenv("MODEL_NAME", "claude-sonnet-4-20250514")
+MODEL = os.getenv("MODEL_NAME", "MiniMax-M2.7" if os.getenv("MINIMAX_API_KEY") else "claude-sonnet-4-20250514")
 WORKDIR = Path.cwd()
 
 SYSTEM = f"""You are a coding agent at {{WORKDIR}}.
@@ -208,9 +218,13 @@ if __name__ == "__main__":
 }
 
 ENV_TEMPLATE = '''# API Configuration
-ANTHROPIC_API_KEY=sk-xxx
-ANTHROPIC_BASE_URL=https://api.anthropic.com
-MODEL_NAME=claude-sonnet-4-20250514
+# Anthropic direct:
+# ANTHROPIC_API_KEY=sk-ant-xxx
+#
+# MiniMax direct via Anthropic-compatible API:
+MINIMAX_API_KEY=your-minimax-api-key
+ANTHROPIC_BASE_URL=https://api.minimax.io/anthropic
+MODEL_NAME=MiniMax-M2.7
 '''
 
 

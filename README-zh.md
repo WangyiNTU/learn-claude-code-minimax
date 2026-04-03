@@ -1,6 +1,15 @@
-# Learn Claude Code -- 真正的 Agent Harness 工程
-
 [English](./README.md) | [中文](./README-zh.md) | [日本語](./README-ja.md)
+
+# learn-claude-code-minimax
+
+这是 `learn-claude-code` 的 MiniMax 直连版 fork，直接支持 Anthropic-compatible API。
+
+- 直接使用 `MINIMAX_API_KEY`
+- 不需要 proxy
+- 相对上游保持最小改动
+- 基于 `shareAI-lab/learn-claude-code`
+
+# Learn Claude Code -- 真正的 Agent Harness 工程
 
 ## 模型就是 Agent
 
@@ -236,11 +245,17 @@ def agent_loop(messages):
 git clone https://github.com/shareAI-lab/learn-claude-code
 cd learn-claude-code
 pip install -r requirements.txt
-cp .env.example .env   # 编辑 .env 填入你的 ANTHROPIC_API_KEY
+cp .env.example .env   # 编辑 .env，填入你的 MINIMAX_API_KEY 或 ANTHROPIC_API_KEY
 
 python agents/s01_agent_loop.py       # 从这里开始
 python agents/s12_worktree_task_isolation.py  # 完整递进终点
 python agents/s_full.py               # 总纲: 全部机制合一
+```
+
+MiniMax 可以直接走它的 Anthropic-compatible API。仓库现在支持直接读取 `MINIMAX_API_KEY`；如果你不额外覆盖，会默认使用 `ANTHROPIC_BASE_URL=https://api.minimax.io/anthropic` 和 `MODEL_ID=MiniMax-M2.7`。
+
+```sh
+MINIMAX_API_KEY=your-key python agents/s01_agent_loop.py
 ```
 
 ### Web 平台
@@ -370,3 +385,5 @@ MIT
 **模型就是 Agent。代码是 Harness。造好 Harness，Agent 会完成剩下的。**
 
 **Bash is all you need. Real agents are all the universe needs.**
+
+感谢你阅读、学习并一起构建 `learn-claude-code`。

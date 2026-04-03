@@ -24,6 +24,8 @@ def load_s_full_module(temp_cwd: Path):
 
     previous_anthropic = sys.modules.get("anthropic")
     previous_dotenv = sys.modules.get("dotenv")
+    previous_top_level_llm = sys.modules.get("_llm")
+    previous_package_llm = sys.modules.get("agents._llm")
     previous_cwd = Path.cwd()
     spec = importlib.util.spec_from_file_location("s_full_under_test", MODULE_PATH)
     if spec is None or spec.loader is None:
@@ -32,6 +34,8 @@ def load_s_full_module(temp_cwd: Path):
 
     sys.modules["anthropic"] = fake_anthropic
     sys.modules["dotenv"] = fake_dotenv
+    sys.modules.pop("_llm", None)
+    sys.modules.pop("agents._llm", None)
     try:
         os.chdir(temp_cwd)
         os.environ.setdefault("MODEL_ID", "test-model")
@@ -47,6 +51,14 @@ def load_s_full_module(temp_cwd: Path):
             sys.modules.pop("dotenv", None)
         else:
             sys.modules["dotenv"] = previous_dotenv
+        if previous_top_level_llm is None:
+            sys.modules.pop("_llm", None)
+        else:
+            sys.modules["_llm"] = previous_top_level_llm
+        if previous_package_llm is None:
+            sys.modules.pop("agents._llm", None)
+        else:
+            sys.modules["agents._llm"] = previous_package_llm
 
 
 class BackgroundManagerTests(unittest.TestCase):

@@ -1,4 +1,13 @@
 [English](./README.md) | [中文](./README-zh.md) | [日本語](./README-ja.md)
+# learn-claude-code-minimax
+
+MiniMax-ready fork of `learn-claude-code` with direct Anthropic-compatible API support.
+
+- Use `MINIMAX_API_KEY` directly
+- No proxy required
+- Minimal diff from upstream
+- Based on `shareAI-lab/learn-claude-code`
+
 # Learn Claude Code -- Harness Engineering for Real Agents
 
 ## The Model IS the Agent
@@ -235,11 +244,17 @@ Treat the team JSONL mailbox protocol in this repo as a teaching implementation,
 git clone https://github.com/shareAI-lab/learn-claude-code
 cd learn-claude-code
 pip install -r requirements.txt
-cp .env.example .env   # Edit .env with your ANTHROPIC_API_KEY
+cp .env.example .env   # Edit .env with your MINIMAX_API_KEY or ANTHROPIC_API_KEY
 
 python agents/s01_agent_loop.py       # Start here
 python agents/s12_worktree_task_isolation.py  # Full progression endpoint
 python agents/s_full.py               # Capstone: all mechanisms combined
+```
+
+MiniMax works directly through its Anthropic-compatible API. The repo accepts `MINIMAX_API_KEY` and, unless you override them, defaults to `ANTHROPIC_BASE_URL=https://api.minimax.io/anthropic` and `MODEL_ID=MiniMax-M2.7`.
+
+```sh
+MINIMAX_API_KEY=your-key python agents/s01_agent_loop.py
 ```
 
 ### Web Platform
@@ -375,3 +390,5 @@ MIT
 **The model is the agent. The code is the harness. Build great harnesses. The agent will do the rest.**
 
 **Bash is all you need. Real agents are all the universe needs.**
+
+Thanks for reading, learning, and building with `learn-claude-code`.
