@@ -36,7 +36,10 @@ load_dotenv()
 if os.getenv("MINIMAX_API_KEY") and not os.getenv("ANTHROPIC_API_KEY"):
     os.environ["ANTHROPIC_API_KEY"] = os.getenv("MINIMAX_API_KEY")
 if os.getenv("MINIMAX_API_KEY") and not os.getenv("ANTHROPIC_BASE_URL"):
-    os.environ["ANTHROPIC_BASE_URL"] = "https://api.minimax.io/anthropic"
+    os.environ["ANTHROPIC_BASE_URL"] = os.getenv(
+        "MINIMAX_BASE_URL",
+        "https://api.minimax.io/anthropic"
+    )
 
 client = Anthropic(
     api_key=os.getenv("ANTHROPIC_API_KEY"),
@@ -101,7 +104,10 @@ load_dotenv()
 if os.getenv("MINIMAX_API_KEY") and not os.getenv("ANTHROPIC_API_KEY"):
     os.environ["ANTHROPIC_API_KEY"] = os.getenv("MINIMAX_API_KEY")
 if os.getenv("MINIMAX_API_KEY") and not os.getenv("ANTHROPIC_BASE_URL"):
-    os.environ["ANTHROPIC_BASE_URL"] = "https://api.minimax.io/anthropic"
+    os.environ["ANTHROPIC_BASE_URL"] = os.getenv(
+        "MINIMAX_BASE_URL",
+        "https://api.minimax.io/anthropic"
+    )
 
 client = Anthropic(
     api_key=os.getenv("ANTHROPIC_API_KEY"),
@@ -223,6 +229,8 @@ ENV_TEMPLATE = '''# API Configuration
 #
 # MiniMax direct via Anthropic-compatible API:
 MINIMAX_API_KEY=your-minimax-api-key
+# Optional:
+# MINIMAX_BASE_URL=https://api.minimax.io/anthropic
 ANTHROPIC_BASE_URL=https://api.minimax.io/anthropic
 MODEL_NAME=MiniMax-M2.7
 '''

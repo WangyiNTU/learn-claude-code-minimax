@@ -252,7 +252,7 @@ python agents/s12_worktree_task_isolation.py  # 完整递进终点
 python agents/s_full.py               # 总纲: 全部机制合一
 ```
 
-MiniMax 可以直接走它的 Anthropic-compatible API。仓库现在支持直接读取 `MINIMAX_API_KEY`；如果你不额外覆盖，会默认使用 `ANTHROPIC_BASE_URL=https://api.minimax.io/anthropic` 和 `MODEL_ID=MiniMax-M2.7`。
+MiniMax 可以直接走它的 Anthropic-compatible API。仓库现在支持直接读取 `MINIMAX_API_KEY`，默认 `MODEL_ID=MiniMax-M2.7`。如果你不额外设置 `ANTHROPIC_BASE_URL`，程序会先尝试 MiniMax 中国大陆接口 `https://api.minimaxi.com/anthropic`，失败后再回退到 MiniMax global 接口 `https://api.minimax.io/anthropic`。如果你想强制指定，也可以直接设置 `MINIMAX_BASE_URL`。
 
 ```sh
 MINIMAX_API_KEY=your-key python agents/s01_agent_loop.py

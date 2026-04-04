@@ -251,7 +251,7 @@ python agents/s12_worktree_task_isolation.py  # Full progression endpoint
 python agents/s_full.py               # Capstone: all mechanisms combined
 ```
 
-MiniMax works directly through its Anthropic-compatible API. The repo accepts `MINIMAX_API_KEY` and, unless you override them, defaults to `ANTHROPIC_BASE_URL=https://api.minimax.io/anthropic` and `MODEL_ID=MiniMax-M2.7`.
+MiniMax works directly through its Anthropic-compatible API. The repo accepts `MINIMAX_API_KEY` and defaults `MODEL_ID=MiniMax-M2.7`. If you do not set `ANTHROPIC_BASE_URL`, the app first tries MiniMax China mainland at `https://api.minimaxi.com/anthropic`, then falls back to MiniMax global at `https://api.minimax.io/anthropic`. You can still force a specific endpoint with `MINIMAX_BASE_URL`.
 
 ```sh
 MINIMAX_API_KEY=your-key python agents/s01_agent_loop.py
